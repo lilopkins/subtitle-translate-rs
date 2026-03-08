@@ -34,7 +34,7 @@ pub struct Translation {
 
 #[derive(Deserialize, Clone, Debug)]
 pub struct DetectedLanguage {
-    pub confidence: u8,
+    pub confidence: f64,
     pub language: String,
 }
 
