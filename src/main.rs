@@ -10,7 +10,6 @@ use anyhow::Context;
 use api_types::{Query, Translation, TranslationResult};
 use aspasia::{Moment, SubRipSubtitle, Subtitle, TimedSubtitleFile, subrip::SubRipEvent};
 use clap::Parser;
-use clap_verbosity_flag::Verbosity;
 use futures::future::TryJoinAll;
 use reqwest::Client;
 use tokio::sync::Mutex;
@@ -46,7 +45,7 @@ struct Args {
     destination_file: PathBuf,
 
     #[command(flatten)]
-    verbose: Verbosity,
+    verbose: clap_verbosity_flag::Verbosity<clap_verbosity_flag::InfoLevel>,
 }
 
 #[derive(Clone, Debug)]
@@ -87,7 +86,12 @@ async fn main() -> anyhow::Result<()> {
                 let target = target.clone();
                 let client = client.clone();
                 let input = item.text.clone();
-                let span = tracing::debug_span!("translation", chunk_idx = chunk_idx, idx = idx, input = input);
+                let span = tracing::debug_span!(
+                    "translation",
+                    chunk_idx = chunk_idx,
+                    idx = idx,
+                    input = input
+                );
                 tokio::spawn(async move {
                     let _ = span.enter();
                     if input.is_empty() {
