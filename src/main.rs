@@ -86,7 +86,12 @@ async fn main() -> anyhow::Result<()> {
                 let target = target.clone();
                 let client = client.clone();
                 let input = item.text.clone();
-                let span = tracing::debug_span!("translation", chunk_idx = chunk_idx, idx = idx, input = input);
+                let span = tracing::debug_span!(
+                    "translation",
+                    chunk_idx = chunk_idx,
+                    idx = idx,
+                    input = input
+                );
                 tokio::spawn(async move {
                     let _ = span.enter();
                     if input.is_empty() {
